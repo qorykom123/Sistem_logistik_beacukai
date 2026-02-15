@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Chatbot Kepabeanan Nadella</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        .chatbox {
+            max-width: 700px;
+            margin: 30px auto;
+            background: #fff;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 80px;
+            padding: 10px;
+            border-radius: 6px;
+        }
+
+        button {
+            margin-top: 10px;
+            padding: 10px 20px;
+            background: #4b2aad;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        .answer {
+            background: #f4f6fb;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<header class="topbar">
+    <h1>Bea Cukai Nadella</h1>
+</header>
+
+<nav class="navbar">
+    <a href="/dashboard">Dashboard</a> |
+    <a href="/barang">Logistik</a> |
+    <a href="/chatbot">Chatbot</a> |
+    <a href="/logout">Logout</a>
+</nav>
+
+<div class="chatbox">
+    <h2>🤖 Chatbot Kepabeanan Nadella</h2>
+
+    <form method="post" action="/chatbot/ask">
+        <textarea name="question" placeholder="Tanyakan tentang impor, ekspor, jalur, atau dokumen..." required></textarea>
+        <br>
+        <button type="submit">Kirim</button>
+    </form>
+
+    <div th:if="${answer}" class="answer">
+        <strong>Pertanyaan:</strong>
+        <p th:text="${question}"></p>
+
+        <strong>Jawaban:</strong>
+        <p th:text="${answer}"></p>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Edit Data Logistik - Bea Cukai Nadella</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<header class="topbar">
+    <h1>Bea Cukai Nadella</h1>
+</header>
+
+<nav class="navbar">
+    <a href="/dashboard">Dashboard</a> |
+    <a href="/barang">Logistik</a> |
+    <a href="/logout">Logout</a>
+</nav>
+
+<main class="container">
+
+    <h2>Edit Data Logistik</h2>
+
+    <!-- ALERT ERROR VALIDASI -->
+    <div th:if="${#fields.hasErrors('*')}" class="alert alert-error">
+        <p>Data tidak valid. Silakan periksa kembali.</p>
+    </div>
+
+    <form th:action="@{/barang/simpan}" method="post" th:object="${logistik}">
+
+        <!-- ID wajib ada untuk edit -->
+        <input type="hidden" th:field="*{id}"/>
+
+        <label>Kode Logistik</label>
+        <input type="text" th:field="*{kodeLogistik}" required>
+
+        <label>Nomor Dokumen (12 digit)</label>
+        <input type="text" th:field="*{nomorDokumen}" required>
+
+        <label>Email Petugas</label>
+        <input type="email" th:field="*{emailPetugas}" required>
+
+        <label>Nama Barang</label>
+        <input type="text" th:field="*{namaBarang}" required>
+
+        <label>Jenis Kegiatan</label>
+        <select th:field="*{jenisKegiatan}">
+            <option value="Impor">Impor</option>
+            <option value="Ekspor">Ekspor</option>
+        </select>
+
+        <label>Negara</label>
+        <input type="text" th:field="*{negara}" required>
+
+        <label>Pelabuhan</label>
+        <input type="text" th:field="*{pelabuhan}" required>
+
+        <label>Jalur</label>
+        <select th:field="*{jalur}">
+            <option value="Hijau">Hijau</option>
+            <option value="Kuning">Kuning</option>
+            <option value="Merah">Merah</option>
+        </select>
+
+        <label>Status</label>
+        <select th:field="*{status}">
+            <option value="Draft">Draft</option>
+            <option value="Diproses">Diproses</option>
+            <option value="Selesai">Selesai</option>
+        </select>
+
+        <label>Tanggal Pendaftaran</label>
+        <input type="date" th:field="*{tanggalPendaftaran}">
+
+        <br><br>
+        <button type="submit">Update</button>
+        <a href="/barang">Batal</a>
+
+    </form>
+
+</main>
+
+<footer class="footer">
+    <p>© 2026 Bea Cukai Nadella</p>
+</footer>
+
+</body>
+</html>

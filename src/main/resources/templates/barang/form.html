@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Form Logistik - Bea Cukai Nadella</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header class="bc-header">
+    <div class="bc-header-top">
+        <img src="/images/logo-beacukai.png" alt="Bea Cukai" class="logo">
+        <div>
+            <h1>DIREKTORAT JENDERAL BEA DAN CUKAI</h1>
+            <p>Kementerian Keuangan Republik Indonesia</p>
+        </div>
+    </div>
+
+    <nav class="bc-navbar">
+        <a th:href="@{/dashboard}">Dashboard</a>
+        <a th:href="@{/barang}" class="active">Logistik</a>
+        <a th:href="@{/logout}" class="logout">Logout</a>
+    </nav>
+
+</header>
+
+
+<main class="container">
+
+    <center><h2>Form Data Logistik</h2></center>
+
+  <div class="form-wrapper">
+    <form class="form-card" method="post" action="/barang/simpan" th:object="${logistik}">
+
+
+
+        <input type="hidden" th:if="${logistik.id != null}" th:field="*{id}">
+
+        <label>Kode Logistik Nadella</label><br>
+        <input type="text" th:field="*{kodeLogistik}" placeholder="NDL-BC-XXXX-YYYY">
+        <div th:errors="*{kodeLogistik}" style="color:red"></div><br>
+
+        <label>Nomor Dokumen Kepabeanan</label><br>
+        <input type="text" th:field="*{nomorDokumen}" placeholder="12 digit angka">
+        <div th:errors="*{nomorDokumen}" style="color:red"></div><br>
+
+        <label>Email Petugas Bea Cukai</label><br>
+        <input type="email" th:field="*{emailPetugas}" placeholder="nama@nadella.beacukai.go.id">
+        <div th:errors="*{emailPetugas}" style="color:red"></div><br>
+
+        <label>Nama Barang</label><br>
+        <input type="text" th:field="*{namaBarang}">
+        <div th:errors="*{namaBarang}" style="color:red"></div><br>
+
+        <label>Jenis Kegiatan</label><br>
+        <select th:field="*{jenisKegiatan}">
+            <option value="Impor">Impor</option>
+            <option value="Ekspor">Ekspor</option>
+        </select><br><br>
+
+        <label>Negara Asal / Tujuan</label><br>
+        <input type="text" th:field="*{negara}">
+        <div th:errors="*{negara}" style="color:red"></div><br>
+
+        <label>Pelabuhan / Bandara Nadella</label><br>
+        <input type="text" th:field="*{pelabuhan}">
+        <div th:errors="*{pelabuhan}" style="color:red"></div><br>
+
+        <label>Jalur Pemeriksaan</label><br>
+        <select th:field="*{jalur}">
+            <option value="Hijau">Hijau</option>
+            <option value="Kuning">Kuning</option>
+            <option value="Merah">Merah</option>
+        </select><br><br>
+
+        <label>Status Kepabeanan</label><br>
+        <select th:field="*{status}">
+            <option value="Proses">Proses</option>
+            <option value="Ditahan">Ditahan</option>
+            <option value="Selesai">Selesai</option>
+        </select><br><br>
+
+        <label>Tanggal Pendaftaran</label><br>
+        <input type="date" th:field="*{tanggalPendaftaran}"><br><br>
+
+        <button type="submit">Simpan</button>
+        <a href="/barang">Batal</a>
+
+    </form>
+
+</main>
+
+<footer class="footer">
+    <p>© 2026 Bea Cukai Nadella</p>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script th:if="${successMessage}">
+    Swal.fire({
+        icon: 'success',
+        title: 'Berhasil 🎉',
+        text: '[[${successMessage}]]',
+        timer: 2000,
+        showConfirmButton: false
+    });
+</script>
+
+</body>
+</html>

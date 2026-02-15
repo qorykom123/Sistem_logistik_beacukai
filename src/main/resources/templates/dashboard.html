@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Dashboard Bea Cukai Nadella</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<header class="bc-header">
+    <div class="bc-header-top">
+        <img src="/images/logo-beacukai.png" alt="Bea Cukai" class="logo">
+        <div>
+            <h1>DIREKTORAT JENDERAL BEA DAN CUKAI</h1>
+            <p>Kementerian Keuangan Republik Indonesia</p>
+        </div>
+    </div>
+
+    <nav class="bc-navbar">
+        <a href="#">Profil</a>
+        <a href="#">Layanan</a>
+        <a href="#">Peraturan</a>
+        <a href="#">Media</a>
+        <a href="#">Publikasi</a>
+
+        <!-- MENU APLIKASI -->
+        <a href="/dashboard" class="active">Dashboard</a>
+        <a href="/barang">Logistik</a>
+        <a href="#chatbot">Chatbot</a>
+        <a href="/logout" class="logout">Logout</a>
+    </nav>
+</header>
+
+<main class="container">
+
+    <h2 style="margin: 20px 0;">Dashboard</h2>
+
+    <!-- CARD STATISTIK -->
+    <section class="stats-grid">
+        <div class="card card-primary">
+            <h3>Total Barang Impor</h3>
+            <p th:text="${totalImpor} ?: 0">0</p>
+        </div>
+
+        <div class="card card-secondary">
+            <h3>Total Barang Ekspor</h3>
+            <p th:text="${totalEkspor} ?: 0">0</p>
+        </div>
+
+        <div class="card card-info">
+            <h3>Jalur Hijau</h3>
+            <p th:text="${jalurHijau} ?: 0">0</p>
+        </div>
+
+        <div class="card card-warning">
+            <h3>Jalur Kuning</h3>
+            <p th:text="${jalurKuning} ?: 0">0</p>
+        </div>
+
+        <div class="card card-danger">
+            <h3>Jalur Merah</h3>
+            <p th:text="${jalurMerah} ?: 0">0</p>
+        </div>
+    </section>
+
+    <!-- CHATBOT -->
+    <section id="chatbot" class="chatbot-card">
+        <h3>🤖 Chatbot Kepabeanan Nadella</h3>
+
+        <div id="chatbox" class="chatbox"></div>
+
+        <input type="text"
+               id="question"
+               placeholder="Tanya soal impor, ekspor, jalur, dokumen...">
+        <button type="button" onclick="askChatbot()">Kirim</button>
+    </section>
+
+</main>
+
+<footer class="footer">
+    <center> <p>© 2026 Bea Cukai Nadella</p> </center>
+</footer>
+
+<script>
+function askChatbot() {
+    const input = document.getElementById("question");
+    const chatbox = document.getElementById("chatbox");
+    const question = input.value.trim();
+
+    if (question === "") return;
+
+    chatbox.innerHTML += `<p><b>Kamu:</b> ${question}</p>`;
+    input.value = "";
+
+    fetch("/chatbot/ask", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ question: question })
+    })
+    .then(res => res.text())
+    .then(answer => {
+        chatbox.innerHTML += `<p><b>Nadella:</b> ${answer}</p>`;
+        chatbox.scrollTop = chatbox.scrollHeight;
+    })
+    .catch(() => {
+        chatbox.innerHTML += `<p><b>Nadella:</b> Terjadi kesalahan.</p>`;
+    });
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Data Logistik - Bea Cukai Nadella</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<!-- ===============================
+     HEADER
+=============================== -->
+<header class="bc-header">
+    <div class="bc-header-top">
+        <img th:src="@{/images/logo-beacukai.png}" alt="Bea Cukai" class="logo">
+        <div>
+            <h1>DIREKTORAT JENDERAL BEA DAN CUKAI</h1>
+            <p>Kementerian Keuangan Republik Indonesia</p>
+        </div>
+    </div>
+
+    <nav class="bc-navbar">
+        <a href="/dashboard">
+            <i class="fas fa-chart-line"></i> Dashboard
+        </a>
+        <a href="/barang" class="active">
+            <i class="fas fa-box"></i> Logistik
+        </a>
+        <a href="/logout" class="logout">
+            <i class="fas fa-sign-out-alt"></i> Logout
+        </a>
+    </nav>
+</header>
+
+<!-- ===============================
+     CONTENT
+=============================== -->
+<main class="container">
+
+    <h2>Daftar Data Logistik</h2>
+
+<form th:action="@{/barang}" method="get" class="search-box">
+        <input
+                type="text"
+                name="keyword"
+                placeholder="Cari berdasarkan Kode Logistik"
+                th:value="${keyword}"
+        />
+        <button type="submit" class="btn-search">Cari</button>
+        <a href="/barang" class="btn-reset">Reset</a>
+    </form>
+<br>
+    <!-- TOMBOL TAMBAH (ADMIN SAJA) -->
+   <div sec:authorize="hasRole('ADMIN_NADELLA')" class="action-card">
+    <a href="/barang/tambah" class="btn-tambah">
+        <i class="fas fa-plus"></i> Tambah Data Logistik
+    </a>
+</div>
+
+
+
+
+    <!-- TABEL DATA -->
+    <table class="data-table">
+        <thead>
+        <tr>
+            <th>No</th>
+            <th>Kode Logistik</th>
+            <th>Nomor Dokumen</th>
+            <th>Email Petugas</th>
+            <th>Nama Barang</th>
+            <th>Jenis</th>
+            <th>Negara</th>
+            <th>Pelabuhan</th>
+            <th>Jalur</th>
+            <th>Status</th>
+            <th>Tanggal</th>
+
+            <!-- AKSI ADMIN -->
+            <th sec:authorize="hasRole('ADMIN_NADELLA')">Aksi</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr th:each="b, iterStat : ${list}">
+            <td th:text="${iterStat.count}"></td>
+            <td th:text="${b.kodeLogistik}"></td>
+            <td th:text="${b.nomorDokumen}"></td>
+            <td th:text="${b.emailPetugas}"></td>
+            <td th:text="${b.namaBarang}"></td>
+            <td th:text="${b.jenisKegiatan}"></td>
+            <td th:text="${b.negara}"></td>
+            <td th:text="${b.pelabuhan}"></td>
+            <td th:text="${b.jalur}"></td>
+            <td th:text="${b.status}"></td>
+            <td th:text="${b.tanggalPendaftaran}"></td>
+
+            <!-- AKSI ADMIN -->
+           <td sec:authorize="hasRole('ADMIN_NADELLA')">
+    <a th:href="@{/barang/edit/{id}(id=${b.id})}">Edit</a> |
+    <a href="#"
+       th:attr="data-url=@{/barang/hapus/{id}(id=${b.id})}"
+       onclick="confirmDelete(this)">
+        Hapus
+    </a>
+</td>
+
+        </tr>
+        </tbody>
+    </table>
+
+</main>
+
+<!-- ===============================
+     FOOTER
+=============================== -->
+<footer class="footer">
+ <center> <p>© 2026 Bea Cukai Nadella</p> </center>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script th:if="${successMessage}">
+    Swal.fire({
+        icon: 'success',
+        title: 'Berhasil',
+        text: '[[${successMessage}]]',
+        confirmButtonColor: '#00509e'
+    });
+</script>
+<script>
+function confirmDelete(element) {
+    const url = element.getAttribute('data-url');
+
+    Swal.fire({
+        title: 'Yakin ingin menghapus?',
+        text: 'Data logistik yang dihapus tidak bisa dikembalikan!',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#c0392b',
+        cancelButtonColor: '#7f8c8d',
+        confirmButtonText: 'Ya, hapus',
+        cancelButtonText: 'Batal'
+    }).then((result) => {
+        if (result.isConfirmed) {
+            window.location.href = url;
+        }
+    });
+}
+</script>
+
+</body>
+</html>
